@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Hero from "@/components/hero"
+import Hero5 from "@/components/hero5"
 import Servicios from "@/components/servicios"
 import Beneficios from "@/components/beneficios"
 import Enfoque from "@/components/enfoque"
@@ -80,7 +80,7 @@ const enfoque = {
 export default function SucesionesPage() {
   return (
     <>
-      <Hero
+      <Hero5
         titulo="Abogados especialistas en Sucesiones"
         descripcion="Protegé tu herencia y la de tu familia. Te acompañamos en todo el proceso sucesorio con experiencia y dedicación."
         area="sucesiones"

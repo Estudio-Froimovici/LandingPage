@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Hero from "@/components/hero"
+import Hero3 from "@/components/hero3"
 import Servicios from "@/components/servicios"
 import Beneficios from "@/components/beneficios"
 import Enfoque from "@/components/enfoque"
@@ -80,7 +80,7 @@ const enfoque = {
 export default function LaboralPage() {
   return (
     <>
-      <Hero
+      <Hero3
         titulo="Abogados especialistas en Derecho Laboral"
         descripcion="Defendemos tus derechos laborales. Indemnizaciones, despidos, accidentes de trabajo y más."
         area="laboral"

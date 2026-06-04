@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Hero from "@/components/hero"
+import Hero4 from "@/components/hero4"
 import Servicios from "@/components/servicios"
 import Beneficios from "@/components/beneficios"
 import Enfoque from "@/components/enfoque"
@@ -80,7 +80,7 @@ const enfoque = {
 export default function DivorciosPage() {
   return (
     <>
-      <Hero
+      <Hero4
         titulo="Abogados especialistas en Divorcios"
         descripcion="Te acompañamos en cada paso del proceso de divorcio con profesionalismo, discreción y un enfoque humano."
         area="divorcios"
