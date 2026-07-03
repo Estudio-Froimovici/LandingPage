@@ -32,7 +32,7 @@ export default function Home5() {
           </a>
           <a href="https://wa.me/5491150073233" target="_blank" rel="noopener noreferrer"
             className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-accent-light">
-            Consulta gratis
+            Hablemos
           </a>
         </div>
       </header>
@@ -104,14 +104,7 @@ export default function Home5() {
                 <p className="text-xs text-primary-light">de experiencia</p>
               </div>
             </div>
-            <div className="h-8 w-px bg-gray-200" />
-            <div className="flex items-center gap-2">
-              <p className="font-serif text-5xl font-bold text-accent">3</p>
-              <div>
-                <p className="font-semibold">abogados</p>
-                <p className="text-xs text-primary-light">especializados</p>
-              </div>
-            </div>
+
             <div className="h-8 w-px bg-gray-200" />
             <div className="flex items-center gap-2">
               <p className="font-serif text-5xl font-bold text-accent">8</p>
@@ -156,10 +149,7 @@ export default function Home5() {
                   <p className="font-serif text-5xl font-bold text-accent">2000</p>
                   <p className="mt-2 text-sm text-white/60">Año de fundación</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-                  <p className="font-serif text-5xl font-bold text-white">24/7</p>
-                  <p className="mt-2 text-sm text-white/60">Compromiso con cada caso</p>
-                </div>
+
                 <div className="rounded-2xl border border-accent/30 bg-accent/5 p-8 backdrop-blur-sm">
                   <p className="font-serif text-2xl font-bold text-accent">Asociación Argentina de Abogados Cristianos</p>
                   <p className="mt-2 text-sm text-white/60">Miembros desde nuestros inicios</p>

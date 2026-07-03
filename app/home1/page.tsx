@@ -54,7 +54,7 @@ export default function Home() {
           rel="noopener noreferrer"
           className="rounded-full border border-white/30 bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
         >
-          Consulta gratis
+            Hablemos
         </a>
       </header>
 
@@ -162,12 +162,7 @@ export default function Home() {
                     años de experiencia
                   </p>
                 </div>
-                <div>
-                  <p className="text-3xl font-bold text-accent">3</p>
-                  <p className="mt-1 text-sm text-primary-light">
-                    abogados especialistas
-                  </p>
-                </div>
+
                 <div>
                   <p className="text-3xl font-bold text-accent">CABA</p>
                   <p className="mt-1 text-sm text-primary-light">

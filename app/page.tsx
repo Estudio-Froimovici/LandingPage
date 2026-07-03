@@ -12,7 +12,7 @@ const variants = [
     id: "home2",
     titulo: "Stats cards",
     descripcion:
-      "Hero con foto y gradient. Stats de 20+ años y 3 abogados superpuestos a la derecha.",
+      "Hero con foto y gradient. Stats de 20+ años y más información superpuestos a la derecha.",
     tag: "Moderno",
   },
   {
