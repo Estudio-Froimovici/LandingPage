@@ -1,117 +1,112 @@
-import Image from "next/image"
 import Link from "next/link"
 
-const areas = [
+const variants = [
   {
-    area: "sucesiones",
-    titulo: "Sucesiones",
+    id: "home1",
+    titulo: "Hero con foto",
     descripcion:
-      "Asesoramiento integral en sucesiones, partición de herencias y reclamos entre herederos.",
+      "Foto grupal con overlay oscuro. Hero inmersivo con badge y dos CTAs.",
+    tag: "Actual",
   },
   {
-    area: "laboral",
-    titulo: "Derecho Laboral",
+    id: "home2",
+    titulo: "Stats cards",
     descripcion:
-      "Defensa de trabajadores y empleadores en litigios laborales, indemnizaciones y despidos.",
+      "Hero con foto y gradient. Stats de 20+ años y 3 abogados superpuestos a la derecha.",
+    tag: "Moderno",
   },
   {
-    area: "divorcios",
-    titulo: "Divorcios",
+    id: "home3",
+    titulo: "Centrado con foto",
     descripcion:
-      "Divorcios express, división de bienes, acuerdos de tenencia y cuota alimentaria.",
+      "Hero centrado con foto al 40% de opacidad y gradient sutil. Badge y CTAs claros.",
+    tag: "Clean",
+  },
+  {
+    id: "home4",
+    titulo: "Hero abajo",
+    descripcion:
+      "Foto a pantalla completa con contenido abajo. El contenido se desliza sobre la imagen.",
+    tag: "Bold",
+  },
+  {
+    id: "home5",
+    titulo: "Split con formulario",
+    descripcion:
+      "Hero dividido con formulario visible en el hero para conversión directa.",
+    tag: "Conversión",
+  },
+  {
+    id: "home6",
+    titulo: "Dark mode elegante",
+    descripcion:
+      "Fondo oscuro (#0A0F1A), dorado como acento, estilo premium y sofisticado.",
+    tag: "Premium",
+  },
+  {
+    id: "home7",
+    titulo: "Magazine editorial",
+    descripcion:
+      "Layout asimétrico tipo revista. Números de área, líneas divisorias, texto a la izquierda.",
+    tag: "Editorial",
   },
 ]
 
-export default function Home() {
+export default function HomeIndex() {
   return (
-    <div className="flex flex-col">
-      <header className="flex items-center justify-between px-6 py-4 md:px-12 lg:px-24">
-        <Link href="/">
-          <Image
-            src="/imagenes/logo.avif"
-            alt="Froimovici & Asociados"
-            width={120}
-            height={64}
-            priority
-            className="h-auto w-auto"
-          />
-        </Link>
-        <a
-          href="https://wa.me/5491150073233"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-light"
-        >
-          Consulta gratis
-        </a>
+    <div className="flex min-h-screen flex-col bg-surface">
+      <header className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4 md:px-12 lg:px-24">
+        <span className="text-sm font-semibold text-primary">
+          Froimovici & Asociados
+        </span>
+        <span className="text-xs text-primary-light">
+          Selector de diseño
+        </span>
       </header>
 
-      <main>
-        <section className="bg-surface px-6 py-20 md:px-12 lg:px-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <h1 className="font-serif text-4xl leading-tight md:text-5xl lg:text-6xl">
-              Froimovici & Asociados
-            </h1>
-            <p className="mt-4 text-lg text-primary-light md:text-xl">
-              Estudio jurídico en Buenos Aires. Te acompañamos en cada paso.
-            </p>
-          </div>
-        </section>
+      <main className="flex-1 px-6 py-16 md:px-12 lg:px-24">
+        <div className="mx-auto max-w-5xl">
+          <h1 className="font-serif text-4xl md:text-5xl">
+            Elegí un diseño para la home
+          </h1>
+          <p className="mt-4 text-lg text-primary-light">
+            7 variantes con el mismo contenido, distinto enfoque visual.
+          </p>
 
-        <section className="px-6 py-20 md:px-12 lg:px-24">
-          <div className="mx-auto max-w-6xl">
-            <h2 className="mb-12 text-center text-3xl font-semibold md:text-4xl">
-              Nuestras áreas de práctica
-            </h2>
-            <div className="grid gap-8 md:grid-cols-3">
-              {areas.map((a) => (
-                <Link
-                  key={a.area}
-                  href={`/${a.area}`}
-                  className="group rounded-2xl border border-gray-100 bg-surface p-8 transition-all hover:border-accent hover:shadow-lg"
-                >
-                  <h3 className="text-xl font-semibold group-hover:text-accent">
-                    {a.titulo}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-primary-light">
-                    {a.descripcion}
-                  </p>
-                </Link>
-              ))}
-            </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {variants.map((v) => (
+              <Link
+                key={v.id}
+                href={`/${v.id}`}
+                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-8 transition-all hover:border-accent hover:shadow-lg"
+              >
+                <div className="flex items-start justify-between">
+                  <div>
+                    <span className="inline-block rounded-full bg-accent/10 px-3 py-0.5 text-xs font-semibold text-accent">
+                      {v.tag}
+                    </span>
+                    <h3 className="mt-3 text-xl font-semibold group-hover:text-accent">
+                      {v.titulo}
+                    </h3>
+                  </div>
+                  <span className="shrink-0 text-accent transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </div>
+                <p className="mt-4 leading-relaxed text-primary-light">
+                  {v.descripcion}
+                </p>
+              </Link>
+            ))}
           </div>
-        </section>
-
-        <section className="bg-primary px-6 py-16 text-white md:px-12 lg:px-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <Image
-              src="/imagenes/abogados.avif"
-              alt="Equipo Froimovici & Asociados"
-              width={600}
-              height={400}
-              className="mx-auto mb-8 rounded-2xl object-cover"
-            />
-            <h2 className="font-serif text-3xl md:text-4xl">Contacto</h2>
-            <p className="mt-4 text-lg text-gray-300">
-              Av. Corrientes 1464, Piso 17, Of. 1703, Edificio Lex Tower, CABA
-            </p>
-            <p className="mt-2 text-gray-300">
-              Lunes a Viernes de 9 a 18 hs
-            </p>
-            <a
-              href="https://wa.me/5491150073233"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-full bg-accent px-8 py-3 font-semibold text-primary transition-colors hover:bg-accent-light"
-            >
-              Consulta por WhatsApp
-            </a>
-          </div>
-        </section>
+        </div>
       </main>
 
-      <footer className="bg-primary px-6 py-8 text-center text-sm text-gray-400 md:px-12 lg:px-24">
-        <p>© 2024 Froimovici & Asociados. Todos los derechos reservados.</p>
+      <footer className="border-t border-gray-200 bg-white px-6 py-6 text-center text-xs text-gray-400 md:px-12 lg:px-24">
+        <p>
+          &copy; {new Date().getFullYear()} Froimovici & Asociados. Todos los
+          derechos reservados.
+        </p>
       </footer>
     </div>
   )

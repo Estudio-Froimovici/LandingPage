@@ -43,7 +43,7 @@ export default function Hero4({ titulo, descripcion, area }: HeroProps) {
           <h1 className="font-serif text-4xl leading-tight text-white md:text-5xl lg:text-6xl">
             {titulo}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-200 md:text-xl">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-100 md:text-xl">
             {descripcion}
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -69,15 +69,15 @@ export default function Hero4({ titulo, descripcion, area }: HeroProps) {
         <div className="hidden md:flex md:flex-col md:gap-6 md:border-l md:border-white/20 md:pl-12">
           <div>
             <p className="text-3xl font-bold text-accent">20+</p>
-            <p className="text-sm text-gray-300">años de experiencia</p>
+            <p className="text-sm text-gray-100">años de experiencia</p>
           </div>
           <div>
             <p className="text-3xl font-bold text-accent">3</p>
-            <p className="text-sm text-gray-300">abogados especialistas</p>
+            <p className="text-sm text-gray-100">abogados especialistas</p>
           </div>
           <div>
             <p className="text-3xl font-bold text-accent">CABA</p>
-            <p className="text-sm text-gray-300">y Provincia de Buenos Aires</p>
+            <p className="text-sm text-gray-100">y Provincia de Buenos Aires</p>
           </div>
         </div>
       </div>

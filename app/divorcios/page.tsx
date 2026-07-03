@@ -6,6 +6,7 @@ import Enfoque from "@/components/enfoque"
 import Abogados from "@/components/abogados"
 import Formulario from "@/components/formulario"
 import WhatsAppButton from "@/components/whatsapp-button"
+import Faq from "@/components/faq"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
@@ -79,7 +80,7 @@ const enfoque = {
 
 export default function DivorciosPage() {
   return (
-    <>
+    <main>
       <Hero4
         titulo="Abogados especialistas en Divorcios"
         descripcion="Te acompañamos en cada paso del proceso de divorcio con profesionalismo, discreción y un enfoque humano."
@@ -90,8 +91,38 @@ export default function DivorciosPage() {
       <Enfoque {...enfoque} />
       <Abogados />
       <Formulario area="divorcios" />
+      <Faq
+        area="divorcios"
+        items={[
+          {
+            pregunta: "¿Cuánto cuesta un divorcio express?",
+            respuesta:
+              "El costo varía según la complejidad y si es de mutuo acuerdo o unilateral. Consultanos para un presupuesto sin compromiso.",
+          },
+          {
+            pregunta: "¿Cuánto tiempo lleva un divorcio?",
+            respuesta:
+              "Un divorcio por mutuo acuerdo puede resolverse en 2 a 4 meses. Un divorcio unilateral puede demorar más si hay conflictos.",
+          },
+          {
+            pregunta: "¿Cómo se dividen los bienes en un divorcio?",
+            respuesta:
+              "Los bienes gananciales adquiridos durante el matrimonio se dividen por mitades. Los bienes propios de cada cónyuge no se dividen.",
+          },
+          {
+            pregunta: "¿Qué es la compensación económica?",
+            respuesta:
+              "Es un derecho que tiene un cónyuge que sufrió un desequilibrio económico tras el divorcio, por haberse dedicado al hogar o a los hijos.",
+          },
+          {
+            pregunta: "¿Necesito abogado para divorciarme?",
+            respuesta:
+              "Sí, en Argentina es obligatorio contar con patrocinio letrado para tramitar un divorcio, incluso si es de mutuo acuerdo.",
+          },
+        ]}
+      />
       <WhatsAppButton />
       <Footer />
-    </>
+    </main>
   )
 }

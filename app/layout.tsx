@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Inter, Playfair_Display } from "next/font/google"
+import Script from "next/script"
 import "./globals.css"
 
 const inter = Inter({
@@ -29,6 +30,12 @@ export const metadata: Metadata = {
     locale: "es_AR",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Froimovici & Asociados | Estudio Jurídico",
+    description:
+      "Estudio jurídico en Buenos Aires. Sucesiones, divorcios, derecho laboral. Consulta gratis.",
+  },
 }
 
 export default function RootLayout({
@@ -38,12 +45,49 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
-      <head>
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=AW-774155809"
+      <head />
+      <body className="font-sans text-primary antialiased">
+        <Script
+          id="legal-service-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LegalService",
+              name: "Froimovici & Asociados",
+              description:
+                "Estudio jurídico en Buenos Aires especializado en sucesiones, divorcios, derecho laboral, societario e internacional privado.",
+              url: "https://www.froimoviciabogados.com.ar",
+              telephone: "+54 11 4371-4927",
+              email: "froimoviciabogados@gmail.com",
+              image: "https://www.froimoviciabogados.com.ar/imagenes/logo.avif",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "Av. Corrientes 1464, Piso 17, Of. 1703",
+                addressLocality: "Ciudad Autónoma de Buenos Aires",
+                addressRegion: "CABA",
+                postalCode: "1042",
+                addressCountry: "AR",
+              },
+              areaServed: [
+                { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
+                { "@type": "State", name: "Provincia de Buenos Aires" },
+              ],
+              foundingDate: "2000",
+              founder: [
+                { "@type": "Person", name: "Jorge Daniel Froimovici" },
+              ],
+            }),
+          }}
         />
-        <script
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-774155809"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="google-ads-init"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -53,8 +97,9 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="font-sans text-primary antialiased">{children}</body>
+        {children}
+      </body>
+
     </html>
   )
 }

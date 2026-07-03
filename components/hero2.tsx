@@ -29,7 +29,7 @@ export default function Hero2({ titulo, descripcion, area }: HeroProps) {
         <h1 className="font-serif text-4xl leading-tight md:text-5xl lg:text-6xl">
           {titulo}
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-300 md:text-xl">
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-100 md:text-xl">
           {descripcion}
         </p>
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

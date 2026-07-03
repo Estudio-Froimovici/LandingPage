@@ -6,6 +6,7 @@ import Enfoque from "@/components/enfoque"
 import Abogados from "@/components/abogados"
 import Formulario from "@/components/formulario"
 import WhatsAppButton from "@/components/whatsapp-button"
+import Faq from "@/components/faq"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
@@ -79,7 +80,7 @@ const enfoque = {
 
 export default function SucesionesPage() {
   return (
-    <>
+    <main>
       <Hero5
         titulo="Abogados especialistas en Sucesiones"
         descripcion="Protegé tu herencia y la de tu familia. Te acompañamos en todo el proceso sucesorio con experiencia y dedicación."
@@ -90,8 +91,38 @@ export default function SucesionesPage() {
       <Enfoque {...enfoque} />
       <Abogados />
       <Formulario area="sucesiones" />
+      <Faq
+        area="sucesiones"
+        items={[
+          {
+            pregunta: "¿Cuánto tarda una sucesión?",
+            respuesta:
+              "El plazo depende de la complejidad del caso. Una sucesión simple sin conflictos puede resolverse en 6 a 12 meses. Casos más complejos pueden extenderse.",
+          },
+          {
+            pregunta: "¿Qué pasa si no existe testamento?",
+            respuesta:
+              "Si no hay testamento, la ley determina quiénes son los herederos legítimos (cónyuge, hijos, padres). Se tramita una declaratoria de herederos ante el juzgado.",
+          },
+          {
+            pregunta: "¿Quiénes son los herederos forzosos?",
+            respuesta:
+              "Son aquellos que la ley protege y no pueden ser desheredados sin causa justa: los hijos, el cónyuge y los ascendientes del fallecido.",
+          },
+          {
+            pregunta: "¿Es obligatorio hacer la sucesión?",
+            respuesta:
+              "Sí, para poder disponer legalmente de los bienes del fallecido (vender, transferir, etc.) es necesario tramitar la sucesión.",
+          },
+          {
+            pregunta: "¿Puedo vender un inmueble sin sucesión?",
+            respuesta:
+              "No. Para transferir la titularidad de un inmueble heredado, primero debe completarse el proceso sucesorio.",
+          },
+        ]}
+      />
       <WhatsAppButton />
       <Footer />
-    </>
+    </main>
   )
 }

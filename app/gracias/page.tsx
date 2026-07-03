@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GraciasPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-primary px-6 text-center text-white">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-primary px-6 text-center text-white">
       <Link href="/">
         <Image
           src="/imagenes/logo.avif"
@@ -35,6 +35,6 @@ export default function GraciasPage() {
       >
         Contactanos por WhatsApp
       </a>
-    </div>
+    </main>
   )
 }

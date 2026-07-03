@@ -6,6 +6,7 @@ import Enfoque from "@/components/enfoque"
 import Abogados from "@/components/abogados"
 import Formulario from "@/components/formulario"
 import WhatsAppButton from "@/components/whatsapp-button"
+import Faq from "@/components/faq"
 import Footer from "@/components/footer"
 
 export const metadata: Metadata = {
@@ -79,7 +80,7 @@ const enfoque = {
 
 export default function LaboralPage() {
   return (
-    <>
+    <main>
       <Hero3
         titulo="Abogados especialistas en Derecho Laboral"
         descripcion="Defendemos tus derechos laborales. Indemnizaciones, despidos, accidentes de trabajo y más."
@@ -90,8 +91,38 @@ export default function LaboralPage() {
       <Enfoque {...enfoque} />
       <Abogados />
       <Formulario area="laboral" />
+      <Faq
+        area="derecho laboral"
+        items={[
+          {
+            pregunta: "¿Cuánto es la indemnización por despido?",
+            respuesta:
+              "Depende de tu antigüedad, salario y tipo de despido. Incluye indemnización por antigüedad, preaviso, integración del mes de despido y más.",
+          },
+          {
+            pregunta: "¿Qué hago si me despidieron sin causa?",
+            respuesta:
+              "Tenés derecho a reclamar la indemnización completa. Te recomendamos no firmar nada y contactarnos para evaluar tu caso.",
+          },
+          {
+            pregunta: "¿Cómo reclamo un accidente laboral?",
+            respuesta:
+              "Debés denunciarlo ante la ART y, si no recibís una respuesta satisfactoria, podemos iniciar acciones legales por las prestaciones e indemnizaciones.",
+          },
+          {
+            pregunta: "¿Qué pasa si trabajé en negro?",
+            respuesta:
+              "Podés reclamar el registro del vínculo laboral y las indemnizaciones por falta de registro, además de todos los derechos laborales adeudados.",
+          },
+          {
+            pregunta: "¿Cuánto tiempo tengo para reclamar?",
+            respuesta:
+              "El plazo general es de 2 años desde el despido o desde que se produjo la violación de tus derechos laborales.",
+          },
+        ]}
+      />
       <WhatsAppButton />
       <Footer />
-    </>
+    </main>
   )
 }
