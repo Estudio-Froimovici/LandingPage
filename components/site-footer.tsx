@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
  import { practiceAreas, jurisdictions } from '@/lib/areas'
 import { Logo } from './logo'
+import { ADDRESS, EMAIL, PHONE } from '@/lib/contact'
 
 export function SiteFooter() {
   return (
@@ -52,21 +53,18 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-4 text-sm text-navy-foreground/70">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
-                <span>Av. Corrientes 1234, CABA, Argentina</span>
+                <span>{ADDRESS.oneLine}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="size-4 shrink-0 text-gold" />
-                <a href="tel:+541100000000" className="transition-colors hover:text-gold">
-                  +54 11 0000-0000
+                <a href={`tel:${PHONE.tel}`} className="transition-colors hover:text-gold">
+                  {PHONE.display}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="size-4 shrink-0 text-gold" />
-                <a
-                  href="mailto:info@froimovici.com.ar"
-                  className="transition-colors hover:text-gold"
-                >
-                  info@froimovici.com.ar
+                <a href={EMAIL.mailto} className="transition-colors hover:text-gold">
+                  {EMAIL.display}
                 </a>
               </li>
             </ul>

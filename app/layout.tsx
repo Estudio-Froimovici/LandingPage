@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { Inter, Playfair_Display } from "next/font/google"
 import Script from "next/script"
 import "./globals.css"
+import { WhatsAppButton } from "@/components/whatsapp-button"
+import { ADDRESS, EMAIL, PHONE, SITE_URL, STUDIO } from "@/lib/contact"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -47,6 +49,9 @@ export default function RootLayout({
     <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
       <head />
       <body className="font-sans text-primary antialiased">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;}`}</style>
+        </noscript>
         <Script
           id="legal-service-schema"
           type="application/ld+json"
@@ -54,27 +59,26 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "LegalService",
-              name: "Froimovici & Asociados",
+              name: STUDIO.legalName,
               description:
                 "Estudio jurídico en Buenos Aires especializado en sucesiones, divorcios, derecho laboral, societario e internacional privado.",
-              url: "https://www.froimoviciabogados.com.ar",
-              telephone: "+54 11 4371-4927",
-              email: "froimoviciabogados@gmail.com",
-              image: "https://www.froimoviciabogados.com.ar/imagenes/logo.avif",
+              url: SITE_URL,
+              telephone: PHONE.display,
+              email: EMAIL.display,
+              image: `${SITE_URL}/imagenes/logo.avif`,
               address: {
                 "@type": "PostalAddress",
-                streetAddress:
-                  "Av. Corrientes 1464, Piso 17, Of. 1703",
-                addressLocality: "Ciudad Autónoma de Buenos Aires",
-                addressRegion: "CABA",
-                postalCode: "1042",
-                addressCountry: "AR",
+                streetAddress: ADDRESS.street,
+                addressLocality: ADDRESS.city,
+                addressRegion: ADDRESS.region,
+                postalCode: ADDRESS.postalCode,
+                addressCountry: ADDRESS.country,
               },
               areaServed: [
-                { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
+                { "@type": "City", name: ADDRESS.city },
                 { "@type": "State", name: "Provincia de Buenos Aires" },
               ],
-              foundingDate: "2000",
+              foundingDate: String(STUDIO.foundingYear),
               founder: [
                 { "@type": "Person", name: "Jorge Daniel Froimovici" },
               ],
@@ -98,6 +102,7 @@ export default function RootLayout({
           }}
         />
         {children}
+        <WhatsAppButton />
       </body>
 
     </html>
